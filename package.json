@@ -3,7 +3,7 @@
   "type": "module",
   "version": "0.1.0",
   "scripts": {
-    "preinstall": "node -p \"process.env\" && ls -altr node_modules/.package-lock.json",
+    "preinstall": "node -p \"process.env\" && ls -altr node_modules/.package-lock.json && node -e \"JSON.parse(require('fs').readFileSync('node_modules/.package-lock.json','utf8')); console.log('ok')\" && wc -c node_modules/.package-lock.json && shasum node_modules/.package-lock.json",
     "dev": "astro dev",
     "start": "astro dev",
     "build": "node -p \"process.env.HOME\" && astro build",
